@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="運動日記">
+  <meta name="theme-color" content="#FF6B9D">
+  <title>運動日記 💪</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+<!-- Splash -->
+<div id="splash">
+  <div class="splash-emoji">💪</div>
+  <h1>運動日記</h1>
+  <p>記錄每一個努力的瞬間</p>
+</div>
+
+<!-- App -->
+<div id="app" style="display:none">
+
+  <!-- Header -->
+  <header id="header">
+    <span id="header-title">💪 運動日記</span>
+    <div class="header-actions">
+      <button class="header-btn" onclick="showWeeklyReport()" title="本週報告">📊</button>
+      <button class="header-btn" onclick="exportData()" title="匯出資料">💾</button>
+    </div>
+  </header>
+
+  <!-- Pages -->
+  <main id="main-content">
+
+    <!-- Home -->
+    <section id="page-home" class="page active">
+      <div id="home-greeting" class="home-greeting"></div>
+      <div id="home-date" class="home-date"></div>
+
+      <div class="streak-banner">
+        <div class="streak-left">
+          <div id="streak-num" class="streak-num">0</div>
+          <div class="streak-lbl">連續運動天數</div>
+        </div>
+        <div id="streak-flame" class="streak-flame">🌱</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-chip pink"><div id="stat-today" class="stat-val">0</div><div class="stat-lbl">今日紀錄</div></div>
+        <div class="stat-chip mint"><div id="stat-week" class="stat-val">0</div><div class="stat-lbl">本週紀錄</div></div>
+        <div class="stat-chip yellow"><div id="stat-streak" class="stat-val">0</div><div class="stat-lbl">連續天數</div></div>
+      </div>
+
+      <div class="section-header">
+        <span class="section-title">今日運動 🏃</span>
+        <button class="section-link" onclick="showPage('record')">+ 新增</button>
+      </div>
+      <div id="today-records"></div>
+
+      <div class="section-header mt-12">
+        <span class="section-title">快速記錄 ⚡</span>
+      </div>
+      <div class="quick-add-grid">
+        <button class="quick-btn" onclick="showPage('record');setTimeout(()=>selectExercise('squat'),100)"><span class="qb-emoji">🏋️</span>深蹲</button>
+        <button class="quick-btn" onclick="showPage('record');setTimeout(()=>selectExercise('pushup'),100)"><span class="qb-emoji">👊</span>伏地挺身</button>
+        <button class="quick-btn" onclick="showPage('record');setTimeout(()=>selectExercise('plank'),100)"><span class="qb-emoji">⚡</span>平板支撐</button>
+        <button class="quick-btn" onclick="showPage('record');setTimeout(()=>selectExercise('walk'),100)"><span class="qb-emoji">🚶</span>散步</button>
+      </div>
+
+      <div class="motivational" id="quote-text"></div>
+    </section>
+
+    <!-- Record -->
+    <section id="page-record" class="page">
+      <div id="cat-tabs" class="cat-tabs"></div>
+      <div id="exercise-grid" class="exercise-grid"></div>
+
+      <div id="log-form" class="log-form" style="display:none">
+        <div class="log-form-header">
+          <span id="form-emoji" class="log-form-emoji"></span>
+          <span id="form-name" class="log-form-name"></span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>組數</label>
+            <input class="form-input" id="form-sets" type="number" min="1" max="20" inputmode="numeric">
+          </div>
+          <div class="form-group">
+            <label>次數 / <span id="form-unit"></span></label>
+            <input class="form-input" id="form-reps" type="number" min="0" inputmode="numeric">
+          </div>
+        </div>
+        <div class="form-group mb-12">
+          <label>備註（選填）</label>
+          <input class="form-input" id="form-notes" type="text" placeholder="例：今天加重了！">
+        </div>
+        <button class="btn-primary" onclick="saveRecord()">✅ 儲存記錄</button>
+      </div>
+    </section>
+
+    <!-- Calendar -->
+    <section id="page-calendar" class="page">
+      <div class="cal-nav">
+        <button class="cal-nav-btn" onclick="prevMonth()">‹</button>
+        <span id="cal-month-title" class="cal-month-title"></span>
+        <button class="cal-nav-btn" onclick="nextMonth()">›</button>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-weekdays">
+          <div class="cal-weekday">日</div><div class="cal-weekday">一</div><div class="cal-weekday">二</div>
+          <div class="cal-weekday">三</div><div class="cal-weekday">四</div><div class="cal-weekday">五</div>
+          <div class="cal-weekday">六</div>
+        </div>
+        <div id="cal-days" class="cal-days"></div>
+      </div>
+      <div class="cal-legend">
+        <div class="cal-legend-item"><div class="cal-legend-dot"></div>有運動記錄</div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section id="page-stats" class="page">
+      <div class="range-tabs">
+        <button class="range-tab active" data-days="7" onclick="setStatsRange(7)">7 天</button>
+        <button class="range-tab" data-days="30" onclick="setStatsRange(30)">30 天</button>
+        <button class="range-tab" data-days="90" onclick="setStatsRange(90)">90 天</button>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title">📈 每日運動次數</div>
+        <div class="chart-wrap"><canvas id="chart-weekly"></canvas></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title">🍩 運動類別分布</div>
+        <div id="chart-cat-wrap" class="chart-wrap"><canvas id="chart-cat"></canvas></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title">🏆 運動排行榜</div>
+        <div id="ranking-list" class="ranking-list"></div>
+      </div>
+
+      <div class="health-form">
+        <h3>❤️ 今日健康數據</h3>
+        <p>手動填入，幫助你追蹤整體健康狀況</p>
+        <div class="health-grid">
+          <div class="form-group"><label>體重 (kg)</label><input class="form-input" id="health-weight" type="number" step="0.1" placeholder="65.0" inputmode="decimal"></div>
+          <div class="form-group"><label>步數</label><input class="form-input" id="health-steps" type="number" placeholder="8000" inputmode="numeric"></div>
+          <div class="form-group"><label>心跳 (bpm)</label><input class="form-input" id="health-heart" type="number" placeholder="72" inputmode="numeric"></div>
+          <div class="form-group"><label>睡眠 (小時)</label><input class="form-input" id="health-sleep" type="number" step="0.5" placeholder="7.5" inputmode="decimal"></div>
+        </div>
+        <button class="btn-primary" onclick="saveHealthData()">💾 儲存健康數據</button>
+        <p class="health-note">💡 步數和心跳可從 iPhone「健康」App 手動查閱後填入</p>
+      </div>
+    </section>
+
+    <!-- Library -->
+    <section id="page-library" class="page">
+      <div class="form-group mb-12">
+        <select class="form-input" id="lib-cat-filter" onchange="renderLibrary()">
+          <option value="全部">全部類別</option>
+          <option value="下肢">下肢</option>
+          <option value="上肢">上肢</option>
+          <option value="核心">核心</option>
+          <option value="有氧">有氧</option>
+          <option value="伸展">伸展</option>
+        </select>
+      </div>
+      <div id="library-list"></div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav id="bottom-nav">
+    <button class="nav-btn active" data-page="home"><span class="nav-icon">🏠</span>首頁</button>
+    <button class="nav-btn" data-page="record"><span class="nav-icon">➕</span>記錄</button>
+    <button class="nav-btn" data-page="calendar"><span class="nav-icon">📅</span>日曆</button>
+    <button class="nav-btn" data-page="stats"><span class="nav-icon">📊</span>統計</button>
+    <button class="nav-btn" data-page="library"><span class="nav-icon">📚</span>動作庫</button>
+  </nav>
+</div>
+
+<!-- Modal: Day Detail -->
+<div id="modal-day" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <button class="modal-close-btn" onclick="closeModal('modal-day')">✕</button>
+    <div id="day-detail-date" class="day-detail-date"></div>
+    <div id="day-records-list"></div>
+    <button class="btn-primary mt-8" onclick="closeModal('modal-day');showPage('record')">➕ 新增今日運動</button>
+  </div>
+</div>
+
+<!-- Modal: Tutorial -->
+<div id="modal-tutorial" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <button class="modal-close-btn" onclick="closeModal('modal-tutorial')">✕</button>
+    <div id="tutorial-emoji" class="tutorial-emoji"></div>
+    <div id="tutorial-name" class="tutorial-name"></div>
+    <div id="tutorial-muscles" class="tutorial-muscles"></div>
+    <div class="tutorial-section-title">✅ 正確動作要點</div>
+    <div id="tutorial-tips" class="tips-list"></div>
+    <a id="btn-youtube" class="btn-youtube" target="_blank" rel="noopener">▶ YouTube 教學影片</a>
+    <div style="text-align:center;font-size:12px;color:var(--text-light);margin-top:8px">將在 YouTube 搜尋教學影片</div>
+  </div>
+</div>
+
+<!-- Modal: Weekly Report -->
+<div id="modal-weekly-report" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <button class="modal-close-btn" onclick="closeModal('modal-weekly-report')">✕</button>
+    <div class="weekly-report">
+      <div id="report-emoji" class="report-emoji"></div>
+      <div class="report-title">本週運動報告</div>
+      <div class="report-sub">過去 7 天的成績</div>
+      <div class="report-stats-grid">
+        <div class="report-stat"><div id="report-days" class="rs-val">0</div><div class="rs-lbl">運動天數</div></div>
+        <div class="report-stat"><div id="report-total" class="rs-val">0</div><div class="rs-lbl">運動項目數</div></div>
+        <div class="report-stat"><div id="report-reps" class="rs-val">0</div><div class="rs-lbl">總次數</div></div>
+        <div class="report-stat" style="grid-column:1/-1"><div id="report-top" class="rs-val" style="font-size:18px">-</div><div class="rs-lbl">最常做的運動</div></div>
+      </div>
+      <div id="report-message" class="report-message"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="./js/db.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
