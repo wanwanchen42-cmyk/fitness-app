@@ -1,30 +1,25 @@
-/* ── Phosphor Icons via Iconify ── */
-const PH = {
-  barbell:  'ph:barbell-bold',
-  fire:     'ph:fire-bold',
-  run:      'ph:person-simple-run-bold',
-  walk:     'ph:person-simple-walk-bold',
-  bike:     'ph:bicycle-bold',
-  waves:    'ph:waves-bold',
-  lightning:'ph:lightning-bold',
-  leaf:     'ph:leaf-bold',
-  trash:    'ph:trash-bold',
-  chart:    'ph:chart-bar-bold',
-  trophy:   'ph:trophy-bold',
-  star:     'ph:star-bold',
+/* ── Phosphor Bold Icons (inline SVG, official paths from phosphoricons.com) ── */
+const P = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="1em" height="1em">`;
+const SVG = {
+  barbell:  P+`<path fill="currentColor" d="M244 116V88a20 20 0 0 0-20-20h-16v-4a20 20 0 0 0-20-20h-24a20 20 0 0 0-20 20v52h-32V64a20 20 0 0 0-20-20H68a20 20 0 0 0-20 20v4H32a20 20 0 0 0-20 20v28a12 12 0 0 0 0 24v28a20 20 0 0 0 20 20h16v4a20 20 0 0 0 20 20h24a20 20 0 0 0 20-20v-52h32v52a20 20 0 0 0 20 20h24a20 20 0 0 0 20-20v-4h16a20 20 0 0 0 20-20v-28a12 12 0 0 0 0-24M36 164V92h12v72Zm52 24H72V68h16Zm96 0h-16V68h16Zm36-24h-12V92h12Z"/></svg>`,
+  fire:     P+`<path fill="currentColor" d="M177.62 159.6a52 52 0 0 1-34 34a12.2 12.2 0 0 1-3.6.55a12 12 0 0 1-3.6-23.45a28 28 0 0 0 18.32-18.32a12 12 0 0 1 22.9 7.2ZM220 144a92 92 0 0 1-184 0c0-28.81 11.27-58.18 33.48-87.28a12 12 0 0 1 17.9-1.33l19.69 19.11L127 19.89a12 12 0 0 1 18.94-5.12C168.2 33.25 220 82.85 220 144m-24 0c0-41.71-30.61-78.39-52.52-99.29l-20.21 55.4a12 12 0 0 1-19.63 4.5L80.71 82.36C67 103.38 60 124.06 60 144a68 68 0 0 0 136 0"/></svg>`,
+  run:      P+`<path fill="currentColor" d="M152 92a36 36 0 1 0-36-36a36 36 0 0 0 36 36m0-48a12 12 0 1 1-12 12a12 12 0 0 1 12-12m76 93.4a12 12 0 0 1-7 10.91a66 66 0 0 1-21.47 3.78c-14 0-34.25-3.82-59.77-19a177 177 0 0 1-10.27 21C153.12 162.83 188 183.8 188 232a12 12 0 0 1-24 0c0-18.69-6.95-33.06-21.26-43.94c-9.16-7-19.55-11-27.43-13.34c-.81 1-1.64 2-2.5 2.95c-20 22.87-44.82 34.76-72.25 34.76a97 97 0 0 1-9.75-.49a12 12 0 1 1 2.39-23.88c52.3 5.22 77.48-45.92 85.79-67.75c-34.19-17.85-55.25-1.53-55.48-1.31a12 12 0 0 1-15-18.72C50.08 99 88 69.44 142.75 106.62c43.1 29.31 68.1 19.92 68.5 19.76a12 12 0 0 1 16.75 11Z"/></svg>`,
+  walk:     P+`<path fill="currentColor" d="M152 84a36 36 0 1 0-36-36a36 36 0 0 0 36 36m0-48a12 12 0 1 1-12 12a12 12 0 0 1 12-12m68 112a12 12 0 0 1-12 12c-37 0-55.27-18.47-70-33.3c-1.71-1.72-3.36-3.4-5-5l-8.63 19.85L159 166.23a12 12 0 0 1 5 9.77v56a12 12 0 0 1-24 0v-49.83l-25.37-18.12L83 236.78a12 12 0 1 1-22-9.57l50.06-115.13q-10.64.75-25 8.4a159.8 159.8 0 0 0-29.83 21.23a12 12 0 0 1-16.43-17.5c2.61-2.45 64.36-59.67 104.09-25.18c3.94 3.42 7.64 7.16 11.22 10.78C168.43 123.28 181 136 208 136a12 12 0 0 1 12 12"/></svg>`,
+  bike:     P+`<path fill="currentColor" d="M204 108a51.8 51.8 0 0 0-15.13 2.25L168.89 76H192a4 4 0 0 1 4 4a12 12 0 0 0 24 0a28 28 0 0 0-28-28h-44a12 12 0 0 0-10.37 18l8.14 14h-36.21L94.37 58A12 12 0 0 0 84 52H52a12 12 0 0 0 0 24h25.11l11.07 19L74 112.89a52.17 52.17 0 1 0 18.8 14.92l8.37-10.57L118 146.05A12 12 0 1 0 138.7 134l-15.14-26h36.21l8.39 14.38A52 52 0 1 0 204 108M80 160a28 28 0 1 1-21.71-27.28l-15.7 19.83a12 12 0 0 0 18.82 14.9l15.7-19.83A27.84 27.84 0 0 1 80 160m124 28a28 28 0 0 1-23.11-43.79l12.74 21.84A12 12 0 0 0 214.37 154l-12.75-21.84c.79-.07 1.58-.11 2.38-.11a28 28 0 0 1 0 56Z"/></svg>`,
+  waves:    P+`<path fill="currentColor" d="M225.24 174.74a12 12 0 0 1-1.58 16.89c-18.17 15.08-34.6 20.37-49.51 20.37c-19.76 0-36.86-9.29-51.88-17.44c-25.06-13.62-44.86-24.37-74.61.3a12 12 0 1 1-15.32-18.48c42.25-35 75-17.23 101.39-2.92c25.06 13.61 44.86 24.37 74.61-.3a12 12 0 0 1 16.9 1.58m-16.9-57.59c-29.75 24.67-49.55 13.91-74.61.3c-26.35-14.3-59.14-32.11-101.39 2.92a12 12 0 0 0 15.32 18.48c29.75-24.67 49.55-13.92 74.61-.3c15 8.15 32.12 17.44 51.88 17.44c14.91 0 31.34-5.29 49.51-20.36a12 12 0 0 0-15.32-18.48M47.66 82.84c29.75-24.67 49.55-13.92 74.61-.3c15 8.15 32.12 17.44 51.88 17.44c14.91 0 31.34-5.29 49.51-20.36a12 12 0 0 0-15.32-18.48c-29.75 24.67-49.55 13.92-74.61.3c-26.35-14.3-59.14-32.11-101.39 2.93a12 12 0 1 0 15.32 18.47"/></svg>`,
+  lightning:P+`<path fill="currentColor" d="M219.71 117.38a12 12 0 0 0-7.25-8.52l-51.18-20.47l10.59-70.61a12 12 0 0 0-20.64-10l-112 120a12 12 0 0 0 4.31 19.33l51.18 20.47l-10.59 70.64a12 12 0 0 0 20.64 10l112-120a12 12 0 0 0 2.94-10.84M113.6 203.55l6.27-41.77a12 12 0 0 0-7.41-12.92l-43.72-17.49l73.66-78.92l-6.27 41.77a12 12 0 0 0 7.41 12.92l43.72 17.49Z"/></svg>`,
+  leaf:     P+`<path fill="currentColor" d="M227.42 39.86a12 12 0 0 0-11.28-11.28c-39.6-2.33-74.59 2.34-104 13.87C84 53.48 62.31 70.58 49.39 91.9c-17.62 29.11-17.66 64.45-.45 98.19l-17.43 17.43a12 12 0 0 0 17 17l17.43-17.43c16.74 8.54 33.88 12.85 50.45 12.85a91.3 91.3 0 0 0 47.74-13.3c21.32-12.92 38.42-34.62 49.45-62.75c11.5-29.43 16.17-64.43 13.84-104.03m-75.76 146.22C131.57 198.25 108 199.17 83.94 189l84.54-84.54a12 12 0 1 0-17-17L67 172.06c-10.14-24-9.22-47.63 3-67.72c20.91-34.53 70.54-53.72 134-52.25c1.38 63.44-17.81 113.08-52.34 133.99"/></svg>`,
 };
-
-function ico(name) { return `<iconify-icon icon="${name}" width="1em" height="1em"></iconify-icon>`; }
 
 const EX_ICON = {
-  squat: PH.barbell, lunge: PH.barbell, deadlift: PH.barbell, glute: PH.barbell, sidekick: PH.barbell,
-  pushup: PH.barbell, shoulder: PH.barbell, tricep: PH.barbell, diamond: PH.barbell, pullup: PH.barbell, bicep: PH.barbell,
-  plank: PH.fire, crunch: PH.fire, situp: PH.fire, russian: PH.fire, superman: PH.fire,
-  walk: PH.walk, run: PH.run, jumprope: PH.lightning, cycling: PH.bike, swim: PH.waves,
-  yoga: PH.leaf, stretch: PH.leaf, foam: PH.leaf,
+  squat: 'barbell', lunge: 'barbell', deadlift: 'barbell', glute: 'barbell', sidekick: 'barbell',
+  pushup: 'barbell', shoulder: 'barbell', tricep: 'barbell', diamond: 'barbell', pullup: 'barbell', bicep: 'barbell',
+  plank: 'fire', crunch: 'fire', situp: 'fire', russian: 'fire', superman: 'fire',
+  walk: 'walk', run: 'run', jumprope: 'lightning', cycling: 'bike', swim: 'waves',
+  yoga: 'leaf', stretch: 'leaf', foam: 'leaf',
 };
 
-function exIcon(id) { return ico(EX_ICON[id] || PH.barbell); }
+function exIcon(id) { return SVG[EX_ICON[id] || 'barbell']; }
 
 function exIcon(id) { return SVG[EX_ICON[id] || 'barbell'] || ''; }
 
@@ -117,7 +112,7 @@ async function renderHome() {
   document.getElementById('home-greeting').textContent = h < 12 ? '早安 ☀️' : h < 17 ? '午安 🌤️' : '晚安 🌙';
   document.getElementById('home-date').textContent = new Date().toLocaleDateString('zh-TW', { month:'long', day:'numeric', weekday:'long' });
   document.getElementById('streak-num').textContent = streak;
-  document.getElementById('streak-badge').innerHTML = streak >= 7 ? ico(PH.lightning) : streak >= 3 ? ico(PH.run) : ico(PH.walk);
+  document.getElementById('streak-badge').innerHTML = streak >= 7 ? SVG.lightning : streak >= 3 ? SVG.run : SVG.walk;
   document.getElementById('stat-today').textContent = today.count;
   document.getElementById('stat-week').textContent  = weekly.total;
   document.getElementById('stat-streak2').textContent = streak;
@@ -127,7 +122,7 @@ async function renderHome() {
 function renderTodayRecords(recs) {
   const el = document.getElementById('today-records');
   if (!recs.length) {
-    el.innerHTML = `<div class="today-empty"><div class="today-empty-icon">${ico(PH.barbell)}</div><div class="today-empty-text">今天還沒有運動記錄</div><div class="today-empty-sub">點下方「記錄」開始吧！</div></div>`;
+    el.innerHTML = `<div class="today-empty"><div class="today-empty-icon">${SVG.barbell}</div><div class="today-empty-text">今天還沒有運動記錄</div><div class="today-empty-sub">點下方「記錄」開始吧！</div></div>`;
     return;
   }
   el.innerHTML = recs.map(r => `
@@ -305,7 +300,7 @@ function showTutorial(id) {
 async function showWeeklyReport() {
   const s = await db.getWeeklyStats();
   const msgs = [[7,'太厲害了！整整一週都有運動，你是真正的健身達人 🏆'],[5,'非常棒！本週運動超過 5 天，保持這個節奏！💪'],[3,'不錯喔！已經運動 3 天以上，繼續加油 ⭐'],[1,'有開始就是勝利！下週再多挑戰一天 🌱'],[0,'本週還沒有運動記錄，現在開始還不晚！🏃']];
-  document.getElementById('report-icon').innerHTML = [PH.walk, PH.run, PH.run, PH.lightning, PH.barbell].map(n => ico(n))[Math.min(s.days,4)];
+  document.getElementById('report-icon').innerHTML = [SVG.walk, SVG.run, SVG.run, SVG.lightning, SVG.barbell][Math.min(s.days,4)];
   document.getElementById('r-days').textContent  = s.days;
   document.getElementById('r-total').textContent = s.total;
   document.getElementById('r-reps').textContent  = s.totalReps;
