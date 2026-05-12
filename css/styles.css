@@ -173,7 +173,6 @@ input, button, select { font-family: inherit; }
   width: 68px; height: 68px; border-radius: 20px;
   background: rgba(255,255,255,0.2);
   display: flex; align-items: center; justify-content: center;
-  padding: 14px;
   backdrop-filter: blur(4px);
   color: white;
 }
@@ -293,16 +292,16 @@ input, button, select { font-family: inherit; }
 .cat-cardio { background: #F0F9FF; color: #0090D0; } .cat-cardio-text { color: #0090D0; background: #D6EFFF; }
 .cat-flex   { background: #FFF5FC; color: #CC3F80; } .cat-flex-text   { color: #CC3F80; background: #FFD6E8; }
 
-/* SVG icon sizing — prevents SVG from expanding beyond its container */
-.streak-badge svg,
-.quick-icon svg,
-.ex-icon-box svg,
-.rec-icon svg,
-.lib-icon-box svg,
-.tut-icon-box svg,
-.report-emoji-box svg,
-.today-empty-icon svg,
-.log-form-icon svg { width: 100%; height: 100%; display: block; }
+/* Iconify icon sizing per container */
+.streak-badge     { font-size: 30px; }
+.quick-icon       { font-size: 22px; }
+.ex-icon-box      { font-size: 26px; }
+.rec-icon         { font-size: 22px; }
+.lib-icon-box     { font-size: 24px; }
+.tut-icon-box     { font-size: 46px; }
+.today-empty-icon { font-size: 44px; width: auto; height: auto; margin-bottom: 8px; }
+.log-form-icon    { font-size: 26px; }
+.report-emoji-box { font-size: 54px; }
 
 /* Log Form */
 .log-form {

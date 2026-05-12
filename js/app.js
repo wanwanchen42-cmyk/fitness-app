@@ -1,61 +1,30 @@
-/* ── SVG Icon Library (Lucide-style, all with explicit size) ── */
-const SVG = {
-  // Dumbbell: two weight plates on a bar
-  barbell: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="9.5" width="3" height="5" rx="1"/><rect x="4.5" y="8" width="2.5" height="8" rx="1"/><line x1="7" y1="12" x2="17" y2="12"/><rect x="17" y="8" width="2.5" height="8" rx="1"/><rect x="19.5" y="9.5" width="3" height="5" rx="1"/></svg>`,
-
-  // Person squatting
-  squat: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><path d="M12 6v4"/><path d="M8 10l4 2 4-2"/><path d="M8 10l-2 7"/><path d="M16 10l2 7"/></svg>`,
-
-  // Glute bridge: arch shape
-  glute: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19c0-9 18-9 18 0"/><line x1="3" y1="19" x2="7" y2="19"/><line x1="17" y1="19" x2="21" y2="19"/></svg>`,
-
-  // Pushup: horizontal figure with push
-  pushup: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><path d="M4 10l2-4 2 4"/><line x1="8" y1="12" x2="20" y2="12"/><path d="M20 9v6"/><path d="M18 15h4"/></svg>`,
-
-  // Pull-up: person hanging from bar going up
-  pullup: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="3" x2="21" y2="3"/><circle cx="12" cy="10" r="2"/><path d="M10 8V4M14 8V4"/><path d="M10 12l-2 8M14 12l2 8"/></svg>`,
-
-  // Flame: core exercises
-  flame: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
-
-  // Running figure (simplified stick)
-  run: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4" r="2"/><path d="M13 6.5L8 10l-3-.5L3 16"/><path d="M9 10l1.5 8"/><path d="M7 19l2-3"/><path d="M10.5 18l2 3"/></svg>`,
-
-  // Activity / EKG heartrate line: for walking / gentle cardio
-  walk: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 18 9 6 6 12 2 12"/></svg>`,
-
-  // Bicycle
-  bike: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>`,
-
-  // Waves: swimming
-  wave: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>`,
-
-  // Zap / lightning: power and energy
-  lightning: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>`,
-
-  // Wind: yoga / flexibility
-  lotus: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>`,
-
-  // Leaf: stretching
-  stretch: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
-
-  // Foam roller: ellipse cylinder
-  roller: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="14" rx="9" ry="4"/><path d="M3 14V9a9 4 0 0 1 18 0v5"/><line x1="3" y1="9" x2="21" y2="9"/></svg>`,
-
-  // Jump rope: zap (same energy icon)
-  rope: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>`,
-
-  // Arrow right: superman / back extension
-  superman: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+/* ── Phosphor Icons via Iconify ── */
+const PH = {
+  barbell:  'ph:barbell-bold',
+  fire:     'ph:fire-bold',
+  run:      'ph:person-simple-run-bold',
+  walk:     'ph:person-simple-walk-bold',
+  bike:     'ph:bicycle-bold',
+  waves:    'ph:waves-bold',
+  lightning:'ph:lightning-bold',
+  leaf:     'ph:leaf-bold',
+  trash:    'ph:trash-bold',
+  chart:    'ph:chart-bar-bold',
+  trophy:   'ph:trophy-bold',
+  star:     'ph:star-bold',
 };
+
+function ico(name) { return `<iconify-icon icon="${name}" width="1em" height="1em"></iconify-icon>`; }
 
 const EX_ICON = {
-  squat: 'squat', lunge: 'squat', deadlift: 'barbell', glute: 'glute', sidekick: 'squat',
-  pushup: 'pushup', shoulder: 'barbell', tricep: 'barbell', diamond: 'pushup', pullup: 'pullup', bicep: 'barbell',
-  plank: 'flame', crunch: 'flame', situp: 'flame', russian: 'flame', superman: 'superman',
-  walk: 'walk', run: 'run', jumprope: 'lightning', cycling: 'bike', swim: 'wave',
-  yoga: 'lotus', stretch: 'stretch', foam: 'roller',
+  squat: PH.barbell, lunge: PH.barbell, deadlift: PH.barbell, glute: PH.barbell, sidekick: PH.barbell,
+  pushup: PH.barbell, shoulder: PH.barbell, tricep: PH.barbell, diamond: PH.barbell, pullup: PH.barbell, bicep: PH.barbell,
+  plank: PH.fire, crunch: PH.fire, situp: PH.fire, russian: PH.fire, superman: PH.fire,
+  walk: PH.walk, run: PH.run, jumprope: PH.lightning, cycling: PH.bike, swim: PH.waves,
+  yoga: PH.leaf, stretch: PH.leaf, foam: PH.leaf,
 };
+
+function exIcon(id) { return ico(EX_ICON[id] || PH.barbell); }
 
 function exIcon(id) { return SVG[EX_ICON[id] || 'barbell'] || ''; }
 
@@ -148,7 +117,7 @@ async function renderHome() {
   document.getElementById('home-greeting').textContent = h < 12 ? '早安 ☀️' : h < 17 ? '午安 🌤️' : '晚安 🌙';
   document.getElementById('home-date').textContent = new Date().toLocaleDateString('zh-TW', { month:'long', day:'numeric', weekday:'long' });
   document.getElementById('streak-num').textContent = streak;
-  document.getElementById('streak-badge').innerHTML = streak >= 7 ? SVG.lightning : streak >= 3 ? SVG.run : SVG.walk;
+  document.getElementById('streak-badge').innerHTML = streak >= 7 ? ico(PH.lightning) : streak >= 3 ? ico(PH.run) : ico(PH.walk);
   document.getElementById('stat-today').textContent = today.count;
   document.getElementById('stat-week').textContent  = weekly.total;
   document.getElementById('stat-streak2').textContent = streak;
@@ -158,7 +127,7 @@ async function renderHome() {
 function renderTodayRecords(recs) {
   const el = document.getElementById('today-records');
   if (!recs.length) {
-    el.innerHTML = `<div class="today-empty"><div class="today-empty-icon">${SVG.run}</div><div class="today-empty-text">今天還沒有運動記錄</div><div class="today-empty-sub">點下方「記錄」開始吧！</div></div>`;
+    el.innerHTML = `<div class="today-empty"><div class="today-empty-icon">${ico(PH.barbell)}</div><div class="today-empty-text">今天還沒有運動記錄</div><div class="today-empty-sub">點下方「記錄」開始吧！</div></div>`;
     return;
   }
   el.innerHTML = recs.map(r => `
@@ -336,7 +305,7 @@ function showTutorial(id) {
 async function showWeeklyReport() {
   const s = await db.getWeeklyStats();
   const msgs = [[7,'太厲害了！整整一週都有運動，你是真正的健身達人 🏆'],[5,'非常棒！本週運動超過 5 天，保持這個節奏！💪'],[3,'不錯喔！已經運動 3 天以上，繼續加油 ⭐'],[1,'有開始就是勝利！下週再多挑戰一天 🌱'],[0,'本週還沒有運動記錄，現在開始還不晚！🏃']];
-  document.getElementById('report-icon').innerHTML = [SVG.walk, SVG.run, SVG.run, SVG.lightning, SVG.barbell][Math.min(s.days,4)];
+  document.getElementById('report-icon').innerHTML = [PH.walk, PH.run, PH.run, PH.lightning, PH.barbell].map(n => ico(n))[Math.min(s.days,4)];
   document.getElementById('r-days').textContent  = s.days;
   document.getElementById('r-total').textContent = s.total;
   document.getElementById('r-reps').textContent  = s.totalReps;
