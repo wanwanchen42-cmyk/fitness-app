@@ -1,4 +1,4 @@
-const CACHE = 'fitness-v3';
+const CACHE = 'fitness-v4';
 const ASSETS = ['./', './index.html', './css/styles.css', './js/db.js', './js/app.js', './manifest.json'];
 
 self.addEventListener('install', e => {

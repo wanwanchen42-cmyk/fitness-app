@@ -173,8 +173,9 @@ input, button, select { font-family: inherit; }
   width: 68px; height: 68px; border-radius: 20px;
   background: rgba(255,255,255,0.2);
   display: flex; align-items: center; justify-content: center;
-  font-size: 36px;
+  padding: 14px;
   backdrop-filter: blur(4px);
+  color: white;
 }
 
 /* Stats Row */
@@ -201,7 +202,7 @@ input, button, select { font-family: inherit; }
   background: white; border-radius: var(--r-lg); padding: 28px 16px;
   text-align: center; box-shadow: var(--shadow-sm); border: 1.5px solid var(--border);
 }
-.today-empty-icon { font-size: 40px; margin-bottom: 8px; }
+.today-empty-icon { width: 52px; height: 52px; margin: 0 auto 10px; }
 .today-empty-text { font-size: 14px; color: var(--text-mid); font-weight: 600; }
 .today-empty-sub  { font-size: 12px; color: var(--text-light); margin-top: 4px; }
 
@@ -286,11 +287,22 @@ input, button, select { font-family: inherit; }
 }
 
 /* Cat colors */
-.cat-lower  { background: #FFF0F0; } .cat-lower-text  { color: #FF4D4F; background: #FFE8E8; }
-.cat-upper  { background: #F0EFFF; } .cat-upper-text  { color: #5B4FE8; background: #ECEAFF; }
-.cat-core   { background: #F0FFF8; } .cat-core-text   { color: #00A97A; background: #D4F7ED; }
-.cat-cardio { background: #F0F9FF; } .cat-cardio-text { color: #0090D0; background: #D6EFFF; }
-.cat-flex   { background: #FFF5FC; } .cat-flex-text   { color: #CC3F80; background: #FFD6E8; }
+.cat-lower  { background: #FFF0F0; color: #E04040; } .cat-lower-text  { color: #FF4D4F; background: #FFE8E8; }
+.cat-upper  { background: #F0EFFF; color: #5B4FE8; } .cat-upper-text  { color: #5B4FE8; background: #ECEAFF; }
+.cat-core   { background: #F0FFF8; color: #00A97A; } .cat-core-text   { color: #00A97A; background: #D4F7ED; }
+.cat-cardio { background: #F0F9FF; color: #0090D0; } .cat-cardio-text { color: #0090D0; background: #D6EFFF; }
+.cat-flex   { background: #FFF5FC; color: #CC3F80; } .cat-flex-text   { color: #CC3F80; background: #FFD6E8; }
+
+/* SVG icon sizing — prevents SVG from expanding beyond its container */
+.streak-badge svg,
+.quick-icon svg,
+.ex-icon-box svg,
+.rec-icon svg,
+.lib-icon-box svg,
+.tut-icon-box svg,
+.report-emoji-box svg,
+.today-empty-icon svg,
+.log-form-icon svg { width: 100%; height: 100%; display: block; }
 
 /* Log Form */
 .log-form {
